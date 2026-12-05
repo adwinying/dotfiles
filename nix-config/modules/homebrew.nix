@@ -30,6 +30,7 @@
         Windows = 1295203466;
         Openterface = 6478481082;
         Amphetamine = 937984704;
+        TestFlight = 899247664;
       };
     })
 
@@ -52,8 +53,7 @@
     # media
     ({
       homebrew.casks = [
-        "arc"
-        "zen"
+        "thebrowsercompany-dia"
         "helium-browser"
         "iina"
         "blackhole-16ch"
