@@ -42,7 +42,7 @@
     nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
 
     # Enable flakes and new 'nix' command
-    settings.experimental-features = "nix-command flakes";
+    settings.experimental-features = [ "nix-command" "flakes" ];
 
     # Deduplicate and optimize nix store
     optimise.automatic = true;
@@ -67,7 +67,7 @@
   # Configure your system-wide user settings (groups, etc), add more users as needed.
   users.users.${username} = {
     shell = pkgs.zsh;
-    home = if pkgs.stdenv.isDarwin
+    home = if pkgs.stdenv.hostPlatform.isDarwin
       then "/Users/${username}"
       else "/home/${username}";
     openssh.authorizedKeys.keyFiles = [ inputs.sshAuthorizedKeys ];
