@@ -13,10 +13,10 @@
   # Imported before every snapshot, so the repo always matches this file.
   kopiaPolicy = pkgs.writeText "kopia-policy.json" (builtins.toJSON {
     "${username}@${config.networking.hostName}:${appdataDir}" = {
-      # With one snapshot a day: every day for 10 days, weekly for 4 weeks,
+      # With one snapshot a day: every day for 7 days, weekly for 4 weeks,
       # monthly for 2 years, yearly for 3 years.
       retention = {
-        keepLatest = 10;
+        keepLatest = 7;
         keepHourly = 48;
         keepDaily = 7;
         keepWeekly = 4;
