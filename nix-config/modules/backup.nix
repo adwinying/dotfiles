@@ -35,6 +35,9 @@
         "/hermes/data/.playwright-browsers/"
         "/hermes/data/.playwright/"
         "/hermes/data/installs/"
+        # threadslop writes threadslop.backup.sqlite for kopia; the live
+        # database and its WAL churn ~2 GB of chunks a day and copy unsafely.
+        "/threadslop/threadslop.sqlite*"
       ];
       compression = {
         compressorName = "zstd";
