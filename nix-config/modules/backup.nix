@@ -74,13 +74,24 @@ in {
       export PATH=$PATH:${pkgs.kopia}/bin
       export PATH=$PATH:${pkgs.coreutils}/bin
       export PATH=$PATH:${pkgs.curl}/bin
+      export PATH=$PATH:${pkgs.openssh}/bin
 
       healthcheck_endpoint_path=/home/${username}/.secrets/healthcheck_backup_endpoint
       healthcheck_endpoint_url=$(cat $healthcheck_endpoint_path)
 
       kopia policy import --from-file=${kopiaPolicy}
       kopia snapshot create "${appdataDir}"
-      curl -fsS --retry 3 $healthcheck_endpoint_url
+
+      # A full card fails every backup, and maintenance can't free space
+      # without headroom. Fail the check while there is still room to act.
+      df_out=$(ssh -o BatchMode=yes root@frame1 df -k /data/local/backup)
+      read -r _ _ _ free_kb _ <<< "$(tail -n 1 <<< "$df_out")"
+      free_gb=$((free_kb / 1024 / 1024))
+      if [ "$free_gb" -lt 8 ]; then
+        curl -fsS --retry 3 --data-raw "frame1 card: $free_gb GB free, under 8 GB" "$healthcheck_endpoint_url/fail"
+      else
+        curl -fsS --retry 3 --data-raw "frame1 card: $free_gb GB free" "$healthcheck_endpoint_url"
+      fi
     '';
     serviceConfig = {
       Type = "oneshot";
