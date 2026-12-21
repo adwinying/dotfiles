@@ -57,6 +57,9 @@
     chromium
     openssl
     ffmpeg
+    sqlite
+    dnsutils
+    postgresql
   ];
 
   # Runtime libs for T3's preview browser (prebuilt chrome-headless-shell)
