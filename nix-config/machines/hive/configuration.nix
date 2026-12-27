@@ -29,6 +29,13 @@
   zramSwap.enable = true;
   services.earlyoom.enable = true;
 
+  # Reboot by itself after a hang or kernel panic, since nobody is at the machine
+  systemd.settings.Manager.RuntimeWatchdogSec = "30s";
+  boot.kernel.sysctl = {
+    "kernel.panic" = 10;
+    "kernel.panic_on_oops" = 1;
+  };
+
   # Keep user services running without a login session
   users.users.${username}.linger = true;
 
